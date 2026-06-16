@@ -2,7 +2,45 @@ import 'package:flutter/material.dart';
 import 'package:flutter_project_getx/widgets/animation_icon_widget.dart';
 import 'package:flutter_project_getx/widgets/icon_button_widget.dart';
 import 'package:get/get.dart';
-import 'package:panorama/panorama.dart';
+
+class Panorama extends StatelessWidget {
+  final double animSpeed;
+  final List<Hotspot>? hotspots;
+  final void Function(double x, double y, double z)? onTap;
+  final Widget child;
+
+  const Panorama({
+    super.key,
+    required this.child,
+    this.hotspots,
+    this.onTap,
+    this.animSpeed = 1.0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onTap?.call(0, 0, 0),
+      child: child,
+    );
+  }
+}
+
+class Hotspot {
+  final double latitude;
+  final double longitude;
+  final double width;
+  final double height;
+  final Widget widget;
+
+  const Hotspot({
+    required this.latitude,
+    required this.longitude,
+    required this.width,
+    required this.height,
+    required this.widget,
+  });
+}
 
 class PanoramaScene1 extends StatelessWidget {
   const PanoramaScene1({super.key});
