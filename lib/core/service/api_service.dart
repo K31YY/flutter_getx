@@ -107,7 +107,7 @@ class ApiService {
         throw ApiException(message: errorMessage, statusCode: 422, data: datas);
       case 429:
         notificationAlert('Status: 429 $errorMessage');
-        throw ApiException(message: errorMessage, statusCode: 422, data: datas);
+        throw ApiException(message: errorMessage, statusCode: 429, data: datas);
       case 500:
         notificationAlert('Status: 500 $errorMessage');
         throw ApiException(message: errorMessage, statusCode: 500, data: datas);
@@ -137,7 +137,7 @@ class ApiService {
     }
   }
 
-  _extractErrorData(http.Response response) {
+  dynamic _extractErrorData(http.Response response) {
     try {
       final Map<String, dynamic> data = jsonDecode(response.body);
       if (data.containsKey('data')) {
