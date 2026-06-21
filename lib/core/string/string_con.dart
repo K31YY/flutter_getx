@@ -1,6 +1,8 @@
 // ignore_for_file: non_constant_identifier_names
 
-String URL = 'https://dummyjson.com';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+String URL = dotenv.env['API_BASE_URL'] ?? 'https://dummyjson.com';
 
 String PRODUCT = '/product/';
 

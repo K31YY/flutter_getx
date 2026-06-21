@@ -521,7 +521,9 @@ class HomeView extends GetView<HomeController> {
                       child: Text('Save'),
                     ),
                     Text('Local Storage: ${controller.getTextValue}'),
-                    Text('Token: ${controller.getToken}'),
+                    Text(
+                      'Token: ${controller.getToken != null && controller.getToken.toString().isNotEmpty ? '••••••••' : 'No token'}',
+                    ),
                     ElevatedButton(
                       onPressed: () async {
                         await controller.authService.removeToken();

@@ -45,8 +45,16 @@ class ItemDetail extends StatelessWidget {
               SizedBox(height: 10),
               ElevatedButton(
                 onPressed: () {
-                  final name = nameController.text;
-                  final price = double.tryParse(priceController.text) ?? 0;
+                  final name = nameController.text.trim();
+                  if (name.isEmpty) {
+                    Get.snackbar('Validation', 'Product name is required');
+                    return;
+                  }
+                  final price = double.tryParse(priceController.text);
+                  if (price == null || price <= 0) {
+                    Get.snackbar('Validation', 'Enter a valid price');
+                    return;
+                  }
                   controller.addProduct(name, price);
                   nameController.clear();
                   priceController.clear();
