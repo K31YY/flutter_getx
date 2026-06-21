@@ -55,21 +55,6 @@ class HouseDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _iconButton(IconData icon, VoidCallback onPressed) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 6)],
-        ),
-        child: Icon(icon, size: 24, color: Colors.black),
-      ),
-    );
-  }
-
   Widget _buildDetailSection(BuildContext context) {
     return Positioned(
       top: MediaQuery.of(context).size.height * 0.4,
@@ -114,7 +99,7 @@ class HouseDetailScreen extends StatelessWidget {
             ),
           ],
         ),
-        _iconButton(Icons.bookmark_border, () {}),
+        IconButtonWidget(icon: Icons.bookmark_border, onPressed: () {}),
       ],
     );
   }
