@@ -257,617 +257,195 @@ class AppColors {
 class AppTextStyle {
   AppTextStyle._();
 
-  static TextStyle battamBong14({Color? color}) {
+  static bool get _isEnglish => Get.locale == const Locale('en', 'US');
+
+  static String get _regularFontFamily =>
+      _isEnglish ? 'SourceSansPro-Regular' : 'Battambang';
+
+  static String get _boldFontFamily =>
+      _isEnglish ? 'SourceSansPro-Bold' : 'Battambang-Bold';
+
+  static TextStyle battamBong({
+    required double fontSize,
+    Color? color,
+    bool bold = false,
+  }) {
     return TextStyle(
       fontWeight: FontWeight.normal,
-      fontSize: 14,
-      fontFamily: 'Battambang',
+      fontSize: fontSize,
+      fontFamily: bold ? 'Battambang-Bold' : 'Battambang',
       color: color ?? AppColors.white,
     );
   }
 
-  static TextStyle battamBong15({Color? color}) {
+  static TextStyle regular({
+    required double fontSize,
+    Color? color,
+    double? height,
+    bool? underline,
+    String? fontFamily,
+    FontStyle? fontStyle,
+  }) {
     return TextStyle(
       fontWeight: FontWeight.normal,
-      fontSize: 15,
-      fontFamily: 'Battambang',
+      height: height,
+      fontFamily: fontFamily ?? _regularFontFamily,
+      fontStyle: fontStyle ?? FontStyle.normal,
+      decoration:
+          underline == true ? TextDecoration.underline : TextDecoration.none,
+      fontSize: fontSize,
+      color: color ?? Colors.black,
+    );
+  }
+
+  static TextStyle medium({
+    required double fontSize,
+    Color? color,
+  }) {
+    return TextStyle(
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize,
       color: color ?? AppColors.white,
     );
   }
 
-  static TextStyle battamBong16({Color? color}) {
+  static TextStyle bold({
+    required double fontSize,
+    Color? color,
+    double? height,
+    String? fontFamily,
+  }) {
     return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 16,
-      fontFamily: 'Battambang',
+      height: height,
+      fontFamily: fontFamily ?? _boldFontFamily,
+      fontWeight: FontWeight.bold,
+      fontSize: fontSize,
       color: color ?? AppColors.white,
     );
   }
 
-  static TextStyle battamBong18({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 18,
-      fontFamily: 'Battambang',
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle battamBongBold18({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 18,
-      fontFamily: 'Battambang-Bold',
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle battamBongBold16({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 16,
-      fontFamily: 'Battambang-Bold',
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle battamBongBold20({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 20,
-      fontFamily: 'Battambang-Bold',
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle battamBong20({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 20,
-      fontFamily: 'Battambang',
-      color: color ?? AppColors.white,
-    );
-  }
+  // Convenience aliases for call sites that use the old named methods.
+  static TextStyle battamBong14({Color? color}) =>
+      battamBong(fontSize: 14, color: color);
+  static TextStyle battamBong15({Color? color}) =>
+      battamBong(fontSize: 15, color: color);
+  static TextStyle battamBong16({Color? color}) =>
+      battamBong(fontSize: 16, color: color);
+  static TextStyle battamBong18({Color? color}) =>
+      battamBong(fontSize: 18, color: color);
+  static TextStyle battamBong20({Color? color}) =>
+      battamBong(fontSize: 20, color: color);
+  static TextStyle battamBongBold16({Color? color}) =>
+      battamBong(fontSize: 16, bold: true, color: color);
+  static TextStyle battamBongBold18({Color? color}) =>
+      battamBong(fontSize: 18, bold: true, color: color);
+  static TextStyle battamBongBold20({Color? color}) =>
+      battamBong(fontSize: 20, bold: true, color: color);
 
   static TextStyle regular10({
-    double? height,
-    Color? color,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      decoration:
-          underline == true ? TextDecoration.underline : TextDecoration.none,
-      fontSize: Get.locale == const Locale('en', 'US') ? 10 : 10,
-      color: color ?? Colors.black,
-    );
-  }
+    double? height, Color? color, bool? underline, String? fontFamily,
+  }) => regular(fontSize: 10, height: height, color: color, underline: underline, fontFamily: fontFamily);
 
   static TextStyle regular11({
-    double? height,
-    Color? color,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      decoration:
-          underline == true ? TextDecoration.underline : TextDecoration.none,
-      fontSize: Get.locale == const Locale('en', 'US') ? 11 : 11,
-      color: color ?? Colors.black,
-    );
-  }
+    double? height, Color? color, bool? underline, String? fontFamily,
+  }) => regular(fontSize: 11, height: height, color: color, underline: underline, fontFamily: fontFamily);
 
   static TextStyle regular12({
-    double? height,
-    Color? color,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      decoration:
-          underline == true ? TextDecoration.underline : TextDecoration.none,
-      fontSize: Get.locale == const Locale('en', 'US') ? 14 : 12,
-      color: color ?? Colors.black,
-    );
-  }
+    double? height, Color? color, bool? underline, String? fontFamily,
+  }) => regular(fontSize: _isEnglish ? 14 : 12, height: height, color: color, underline: underline, fontFamily: fontFamily);
 
   static TextStyle regular13({
-    double? height,
-    Color? color,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      decoration:
-          underline == true ? TextDecoration.underline : TextDecoration.none,
-      fontSize: Get.locale == const Locale('en', 'US') ? 15 : 13,
-      color: color ?? Colors.black,
-    );
-  }
+    double? height, Color? color, bool? underline, String? fontFamily,
+  }) => regular(fontSize: _isEnglish ? 15 : 13, height: height, color: color, underline: underline, fontFamily: fontFamily);
 
   static TextStyle regular14({
-    double? height,
-    Color? color,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      decoration:
-          underline == true ? TextDecoration.underline : TextDecoration.none,
-      fontSize: Get.locale == const Locale('en', 'US') ? 14 : 14,
-      color: color ?? Colors.black,
-    );
-  }
+    double? height, Color? color, bool? underline, String? fontFamily,
+  }) => regular(fontSize: 14, height: height, color: color, underline: underline, fontFamily: fontFamily);
 
   static TextStyle regular14s({
-    double? height,
-    Color? color,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      height: height,
-      fontFamily: 'SourceSansPro-Regular',
-      decoration:
-          underline == true ? TextDecoration.underline : TextDecoration.none,
-      fontSize: 14,
-      color: color ?? Colors.black,
-    );
-  }
-
-  static TextStyle regular16({
-    Color? color,
-    double? height,
-    String? fontFamily,
-    bool? underline,
-    FontStyle? fontStyle,
-  }) {
-    return TextStyle(
-      decoration: underline == true ? TextDecoration.underline : null,
-      fontWeight: FontWeight.normal,
-      fontStyle: fontStyle ?? FontStyle.normal,
-      fontSize: Get.locale == const Locale('en', 'US') ? 16 : 16,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
-
-  static TextStyle regular17({
-    Color? color,
-    double? height,
-    String? fontFamily,
-    bool? underline,
-    FontStyle? fontStyle,
-  }) {
-    return TextStyle(
-      decoration: underline == true ? TextDecoration.underline : null,
-      fontWeight: FontWeight.normal,
-      fontStyle: fontStyle ?? FontStyle.normal,
-      fontSize: Get.locale == const Locale('en', 'US') ? 17 : 17,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
-
-  static TextStyle regular16NoKhmer({
-    Color? color,
-    double? height,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 16,
-      fontFamily: 'SourceSansPro-Regular',
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
+    double? height, Color? color, bool? underline, String? fontFamily,
+  }) => regular(fontSize: 14, height: height, color: color, underline: underline, fontFamily: 'SourceSansPro-Regular');
 
   static TextStyle regular15({
-    Color? color,
-    double? height,
-    bool? underline,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      decoration: underline == true ? TextDecoration.underline : null,
-      fontWeight: FontWeight.normal,
-      fontSize: Get.locale == const Locale('en', 'US') ? 15 : 15,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
+    Color? color, double? height, bool? underline, String? fontFamily,
+  }) => regular(fontSize: 15, height: height, color: color, underline: underline, fontFamily: fontFamily);
+
+  static TextStyle regular16({
+    Color? color, double? height, String? fontFamily, bool? underline, FontStyle? fontStyle,
+  }) => regular(fontSize: 16, height: height, color: color, underline: underline, fontFamily: fontFamily, fontStyle: fontStyle);
+
+  static TextStyle regular16NoKhmer({
+    Color? color, double? height, String? fontFamily,
+  }) => regular(fontSize: 16, height: height, color: color, fontFamily: 'SourceSansPro-Regular');
+
+  static TextStyle regular17({
+    Color? color, double? height, String? fontFamily, bool? underline, FontStyle? fontStyle,
+  }) => regular(fontSize: 17, height: height, color: color, underline: underline, fontFamily: fontFamily, fontStyle: fontStyle);
 
   static TextStyle regular18({
-    Color? color,
-    double? height,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: Get.locale == const Locale('en', 'US') ? 18 : 18,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
+    Color? color, double? height, String? fontFamily,
+  }) => regular(fontSize: 18, height: height, color: color, fontFamily: fontFamily);
 
   static TextStyle regular19({
-    Color? color,
-    double? height,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: Get.locale == const Locale('en', 'US') ? 18 : 16,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
+    Color? color, double? height, String? fontFamily,
+  }) => regular(fontSize: _isEnglish ? 18 : 16, height: height, color: color, fontFamily: fontFamily);
 
   static TextStyle regular20({
-    Color? color,
-    double? height,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: Get.locale == const Locale('en', 'US') ? 20 : 20,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Regular'
-              : 'Battambang'),
-      color: color ?? Colors.black,
-      height: height,
-    );
-  }
+    Color? color, double? height, String? fontFamily,
+  }) => regular(fontSize: 20, height: height, color: color, fontFamily: fontFamily);
 
-  static TextStyle regular22({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 22,
-      color: color ?? AppColors.white,
-    );
-  }
+  static TextStyle regular22({Color? color}) =>
+      TextStyle(fontWeight: FontWeight.normal, fontSize: 22, color: color ?? AppColors.white);
 
-  static TextStyle regular24({Color? color, double? height}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 24,
-      color: color ?? AppColors.white,
-      height: height,
-    );
-  }
+  static TextStyle regular24({Color? color, double? height}) =>
+      TextStyle(fontWeight: FontWeight.normal, fontSize: 24, color: color ?? AppColors.white, height: height);
 
-  static TextStyle regular28({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.normal,
-      fontSize: 28,
-      color: color ?? AppColors.white,
-    );
-  }
+  static TextStyle regular28({Color? color}) =>
+      TextStyle(fontWeight: FontWeight.normal, fontSize: 28, color: color ?? AppColors.white);
 
-  static TextStyle medium14({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.w500,
-      fontSize: 14,
-      color: color ?? AppColors.white,
-    );
-  }
+  static TextStyle medium14({Color? color}) => medium(fontSize: 14, color: color);
+  static TextStyle medium16({Color? color}) => medium(fontSize: 16, color: color);
+  static TextStyle medium18({Color? color}) => medium(fontSize: 18, color: color);
+  static TextStyle medium28({Color? color}) => medium(fontSize: 28, color: color);
 
-  static TextStyle medium16({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.w500,
-      fontSize: 16,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle medium18({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.w500,
-      fontSize: 18,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle medium28({Color? color}) {
-    return TextStyle(
-      fontWeight: FontWeight.w500,
-      fontSize: 28,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold14({Color? color, double? height, String? fontFamily}) {
-    return TextStyle(
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontWeight: FontWeight.bold,
-      fontSize: Get.locale == const Locale('en', 'US') ? 14 : 13,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold15({Color? color, double? height, String? fontFamily}) {
-    return TextStyle(
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontWeight: FontWeight.bold,
-      fontSize: Get.locale == const Locale('en', 'US') ? 15 : 14,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold14NoKh({
-    Color? color,
-    double? height,
-    String? fontFamily,
-  }) {
-    return TextStyle(
-      height: height,
-      fontFamily: fontFamily ?? 'SourceSansPro-Bold',
-      fontWeight: FontWeight.bold,
-      fontSize: 14,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold10({Color? color}) {
-    return TextStyle(
-      fontFamily: 'SourceSansPro-Bold',
-      fontSize: 10,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold5({Color? color}) {
-    return TextStyle(
-      fontFamily: 'SourceSansPro-Bold',
-      fontSize: 5,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold12({Color? color, double? height, String? fontFamily}) {
-    return TextStyle(
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontWeight: FontWeight.bold,
-      fontSize: Get.locale == const Locale('en', 'US') ? 12 : 12,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold17({Color? color, double? height, String? fontFamily}) {
-    return TextStyle(
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontWeight: FontWeight.bold,
-      fontSize: Get.locale == const Locale('en', 'US') ? 17 : 15,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold18({Color? color, double? height, String? fontFamily}) {
-    return TextStyle(
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontWeight: FontWeight.bold,
-      fontSize: Get.locale == const Locale('en', 'US') ? 18 : 18,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold16({Color? color, double? height, String? fontFamily}) {
-    return TextStyle(
-      height: height,
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontWeight: FontWeight.bold,
-      fontSize: Get.locale == const Locale('en', 'US') ? 16 : 14,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold13({Color? color}) {
-    return TextStyle(
-      fontFamily: 'SourceSansPro-Bold',
-      fontSize: 13,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold19({Color? color, double? height}) {
-    return TextStyle(
-      fontFamily: 'SourceSansPro-Bold',
-      height: height,
-      fontSize: 19,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold20({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 20 : 20,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold22({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 22 : 19,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold24({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily: fontFamily ?? 'SourceSansPro-Bold',
-      fontSize: 24,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle bold26({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 26 : 20,
-      color: color ?? Colors.black,
-    );
-  }
-
-  static TextStyle bold28({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 28 : 22,
-      color: color ?? Colors.black,
-    );
-  }
-
-  static TextStyle bold35({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 35 : 25,
-      color: color ?? Colors.black,
-    );
-  }
-
-  static TextStyle bold25({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 25 : 25,
-      color: color ?? Colors.black,
-    );
-  }
-
-  static TextStyle bold40({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily:
-          fontFamily ??
-          (Get.locale == const Locale('en', 'US')
-              ? 'SourceSansPro-Bold'
-              : 'Battambang-Bold'),
-      fontSize: Get.locale == const Locale('en', 'US') ? 40 : 30,
-      color: color ?? Colors.black,
-    );
-  }
-
-  static TextStyle bold50({Color? color, String? fontFamily}) {
-    return TextStyle(
-      fontFamily: fontFamily ?? 'SourceSansPro-Bold',
-      fontSize: 50,
-      color: color ?? AppColors.white,
-    );
-  }
+  static TextStyle bold5({Color? color}) =>
+      bold(fontSize: 5, color: color, fontFamily: 'SourceSansPro-Bold');
+  static TextStyle bold10({Color? color}) =>
+      bold(fontSize: 10, color: color, fontFamily: 'SourceSansPro-Bold');
+  static TextStyle bold12({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: 12, color: color, height: height, fontFamily: fontFamily);
+  static TextStyle bold13({Color? color}) =>
+      bold(fontSize: 13, color: color, fontFamily: 'SourceSansPro-Bold');
+  static TextStyle bold14({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 14 : 13, color: color, height: height, fontFamily: fontFamily);
+  static TextStyle bold14NoKh({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: 14, color: color, height: height, fontFamily: fontFamily ?? 'SourceSansPro-Bold');
+  static TextStyle bold15({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 15 : 14, color: color, height: height, fontFamily: fontFamily);
+  static TextStyle bold16({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 16 : 14, color: color, height: height, fontFamily: fontFamily);
+  static TextStyle bold17({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 17 : 15, color: color, height: height, fontFamily: fontFamily);
+  static TextStyle bold18({Color? color, double? height, String? fontFamily}) =>
+      bold(fontSize: 18, color: color, height: height, fontFamily: fontFamily);
+  static TextStyle bold19({Color? color, double? height}) =>
+      bold(fontSize: 19, color: color, height: height, fontFamily: 'SourceSansPro-Bold');
+  static TextStyle bold20({Color? color, String? fontFamily}) =>
+      bold(fontSize: 20, color: color, fontFamily: fontFamily);
+  static TextStyle bold22({Color? color, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 22 : 19, color: color, fontFamily: fontFamily);
+  static TextStyle bold24({Color? color, String? fontFamily}) =>
+      bold(fontSize: 24, color: color, fontFamily: fontFamily ?? 'SourceSansPro-Bold');
+  static TextStyle bold25({Color? color, String? fontFamily}) =>
+      bold(fontSize: 25, color: color ?? Colors.black, fontFamily: fontFamily);
+  static TextStyle bold26({Color? color, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 26 : 20, color: color ?? Colors.black, fontFamily: fontFamily);
+  static TextStyle bold28({Color? color, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 28 : 22, color: color ?? Colors.black, fontFamily: fontFamily);
+  static TextStyle bold35({Color? color, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 35 : 25, color: color ?? Colors.black, fontFamily: fontFamily);
+  static TextStyle bold40({Color? color, String? fontFamily}) =>
+      bold(fontSize: _isEnglish ? 40 : 30, color: color ?? Colors.black, fontFamily: fontFamily);
+  static TextStyle bold50({Color? color, String? fontFamily}) =>
+      bold(fontSize: 50, color: color, fontFamily: fontFamily ?? 'SourceSansPro-Bold');
 }

@@ -12,7 +12,14 @@ extension ListSpaceBetweenExtension on List<Widget> {
   ];
 }
 
-void processAlert({required String message, required void Function() onTap}) {
+void _showAlertDialog({
+  required String iconAsset,
+  required String title,
+  required String message,
+  required String buttonText,
+  required void Function() onTap,
+  double iconScale = 2,
+}) {
   Get.dialog(
     barrierDismissible: false,
     LayoutBuilder(
@@ -21,11 +28,8 @@ void processAlert({required String message, required void Function() onTap}) {
         double screenHeight = constraints.maxHeight;
         bool isPortrait = screenHeight > screenWidth;
 
-        // Calculate margins, padding, and constraints based on orientation and screen size
         double margin = screenWidth * 0.05;
-        double padding =
-            screenWidth *
-            (isPortrait ? 0.05 : 0.02); // Smaller padding in landscape
+        double padding = screenWidth * (isPortrait ? 0.05 : 0.02);
         double maxWidth = isPortrait ? screenWidth * 0.9 : screenWidth * 0.6;
         double maxHeight = isPortrait ? screenHeight * 0.4 : screenHeight * 0.5;
 
@@ -48,10 +52,9 @@ void processAlert({required String message, required void Function() onTap}) {
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Image.asset('assets/icon/progress.gif', scale: 7),
+                    Image.asset(iconAsset, scale: iconScale),
                     Text(
-                      'inProgress'.tr,
-                      // style: AppTextStyle.bold18(color: AppTheme.primaryswatch),
+                      title,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -66,7 +69,7 @@ void processAlert({required String message, required void Function() onTap}) {
                       ),
                     ),
                     const SizedBox(),
-                    ElevatedButton(onPressed: onTap, child: Text('cancel')),
+                    ElevatedButton(onPressed: onTap, child: Text(buttonText)),
                   ].withSpaceBetween(height: 10),
                 ),
               ),
@@ -75,6 +78,30 @@ void processAlert({required String message, required void Function() onTap}) {
         );
       },
     ),
+  );
+}
+
+void processAlert({required String message, required void Function() onTap}) {
+  _showAlertDialog(
+    iconAsset: 'assets/icon/progress.gif',
+    iconScale: 7,
+    title: 'inProgress'.tr,
+    message: message,
+    buttonText: 'cancel',
+    onTap: onTap,
+  );
+}
+
+void sucessfullyAlert({
+  required String message,
+  required void Function() onTap,
+}) {
+  _showAlertDialog(
+    iconAsset: 'assets/icon/verified.gif',
+    title: 'confirm'.tr,
+    message: message,
+    buttonText: 'ok',
+    onTap: onTap,
   );
 }
 
@@ -100,74 +127,6 @@ void notificationAlert(String message) {
     ),
     margin: EdgeInsets.zero,
     snackStyle: SnackStyle.GROUNDED,
-  );
-}
-
-void sucessfullyAlert({
-  required String message,
-  required void Function() onTap,
-}) {
-  Get.dialog(
-    barrierDismissible: false,
-    LayoutBuilder(
-      builder: (context, constraints) {
-        double screenWidth = constraints.maxWidth;
-        double screenHeight = constraints.maxHeight;
-        bool isPortrait = screenHeight > screenWidth;
-
-        // Calculate margins, padding, and constraints based on orientation and screen size
-        double margin = screenWidth * 0.05;
-        double padding =
-            screenWidth *
-            (isPortrait ? 0.05 : 0.02); // Smaller padding in landscape
-        double maxWidth = isPortrait ? screenWidth * 0.9 : screenWidth * 0.6;
-        double maxHeight = isPortrait ? screenHeight * 0.4 : screenHeight * 0.5;
-
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: maxWidth,
-              maxHeight: maxHeight,
-            ),
-            child: Card(
-              elevation: 8,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-              margin: EdgeInsets.symmetric(horizontal: margin),
-              color: Colors.white,
-              child: Padding(
-                padding: EdgeInsets.all(padding),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Image.asset('assets/icon/verified.gif', scale: 2),
-                    Text(
-                      'confirm'.tr,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.primarySwatch.shade900,
-                      ),
-                    ),
-                    Text(
-                      message,
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: AppTheme.primarySwatch.shade900,
-                      ),
-                    ),
-                    const SizedBox(),
-                    ElevatedButton(onPressed: onTap, child: Text('ok')),
-                  ].withSpaceBetween(height: 10),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    ),
   );
 }
 
