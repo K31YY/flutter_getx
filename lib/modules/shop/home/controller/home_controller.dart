@@ -24,15 +24,25 @@ class HomeController extends GetxController {
   Future<void> autoRefresh() async {
     refreshController.value.requestRefresh();
     lodaing.value = true;
-    await loadingApiData();
-    lodaing.value = false;
-    refreshController.value.refreshCompleted();
+    try {
+      await loadingApiData();
+    } catch (e) {
+      debugPrint('Auto refresh failed: $e');
+    } finally {
+      lodaing.value = false;
+      refreshController.value.refreshCompleted();
+    }
   }
 
   Future<void> onRefresh() async {
-    await loadingApiData();
-    await loadingData();
-    refreshController.value.refreshCompleted();
+    try {
+      await loadingApiData();
+      await loadingData();
+    } catch (e) {
+      debugPrint('Refresh failed: $e');
+    } finally {
+      refreshController.value.refreshCompleted();
+    }
   }
 
   var _couter = 0.obs;
@@ -87,8 +97,12 @@ class HomeController extends GetxController {
   final _textValue = ''.obs;
 
   void setTextValue(String value) async {
-    await LocalStorageService.instance.setString('name', value);
-    _textValue.value = LocalStorageService.instance.getString('name') ?? '';
+    try {
+      await LocalStorageService.instance.setString('name', value);
+      _textValue.value = LocalStorageService.instance.getString('name') ?? '';
+    } catch (e) {
+      debugPrint('Failed to save text value: $e');
+    }
   }
 
   get getTextValue => _textValue.value;
