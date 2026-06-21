@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 class ApiService {
   static final http.Client _httpClient = http.Client();
+  static const Duration _defaultTimeout = Duration(seconds: 15);
   final String baseUrl;
   final String? accessToken;
 
@@ -38,33 +39,31 @@ class ApiService {
 
       switch (method.toUpperCase()) {
         case 'POST':
-          response = await _httpClient.post(
-            uri,
-            headers: requestHeaders,
-            body: encodedBody,
-          );
-          // .timeout(const Duration(seconds: 10));
+          response = await _httpClient
+              .post(uri, headers: requestHeaders, body: encodedBody)
+              .timeout(_defaultTimeout);
           break;
         case 'PUT':
-          response = await _httpClient.put(
-            uri,
-            headers: requestHeaders,
-            body: encodedBody,
-          );
-          // .timeout(const Duration(seconds: 10));
+          response = await _httpClient
+              .put(uri, headers: requestHeaders, body: encodedBody)
+              .timeout(_defaultTimeout);
           break;
         case 'DELETE':
-          response = await _httpClient.delete(uri, headers: requestHeaders);
-          // .timeout(const Duration(seconds: 10));
+          response = await _httpClient
+              .delete(uri, headers: requestHeaders)
+              .timeout(_defaultTimeout);
           break;
         default:
-          response = await _httpClient.get(uri, headers: requestHeaders);
-        // .timeout(const Duration(seconds: 10));
+          response = await _httpClient
+              .get(uri, headers: requestHeaders)
+              .timeout(_defaultTimeout);
       }
 
       return _processResponse(response, fromJson);
     } catch (e) {
-      debugPrint('Unexpected Error: $e');
+      if (kDebugMode) {
+        debugPrint('Unexpected Error: $e');
+      }
       rethrow;
     }
   }
